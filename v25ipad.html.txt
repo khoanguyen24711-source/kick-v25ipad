@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>V27 FUSION PRO - ULTIMATE</title>
+    <style>
+        :root { --bg: #050505; --accent: #ff3b30; --green: #4cd964; --card: #1c1c1e; --warn: #ffcc00; --blue: #007aff; }
+        body { background: var(--bg); color: #fff; font-family: -apple-system, sans-serif; margin: 0; padding: 0; overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
+        .main-tabs { display: flex; background: #111; border-bottom: 2px solid #333; overflow-x: auto; position: sticky; top: 0; z-index: 100; scrollbar-width: none; }
+        .m-tab { padding: 15px 18px; font-size: 11px; color: #888; flex-shrink: 0; text-align: center; border-right: 1px solid #222; min-width: 90px; font-weight: bold; }
+        .m-tab.active { color: #fff; background: #222; border-bottom: 3px solid var(--accent); }
+        .content { padding: 15px; display: none; padding-bottom: 120px; }
+        .content.active { display: block; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .m-btn { background: linear-gradient(145deg, #2c2c2e, #1c1c1e); border: 1px solid #444; color: #fff; padding: 22px 5px; border-radius: 12px; font-size: 13px; font-weight: bold; text-align: center; }
+        .remote-panel { grid-column: span 2; display: none; background: #111; border-radius: 15px; padding: 18px; border: 1px solid #444; margin: 5px 0 15px 0; border-left: 5px solid var(--accent); }
+        .remote-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+        .r-btn { background: #222; border: 1px solid #333; color: #fff; padding: 18px 0; border-radius: 10px; font-size: 11px; font-weight: bold; }
+        .r-btn:active { background: var(--blue); }
+        .r-btn-pwr { background: linear-gradient(180deg, #ff3b30, #800); }
+        .r-btn-cls { background: #333; grid-column: span 3; margin-top: 10px; font-size: 10px; color: #888; }
+        .log { position: fixed; bottom: 0; width: 100%; background: #000; color: var(--green); font-size: 10px; padding: 12px; border-top: 1px solid #333; z-index: 200; font-family: monospace; }
+        @keyframes slideDown { from { opacity:0; transform:translateY(-10px); } to { opacity:1; transform:translateY(0); } }
+    </style>
+</head>
+<body>
+
+<div class="main-tabs">
+    <div class="m-tab active" onclick="tab('t1')">国内主要</div>
+    <div class="m-tab" onclick="tab('t2')">グローバル</div>
+    <div class="m-tab" onclick="tab('t7')">空調/エアコン</div>
+    <div class="m-tab" onclick="tab('t4')">業務用/PJ</div>
+    <div class="m-tab" onclick="tab('t8')">特権/電子戦</div>
+    <div class="m-tab" onclick="tab('t5')">📡 解析</div>
+</div>
+
+<div id="t1" class="content active">
+    <div class="grid">
+        <div class="m-btn" onclick="toggleRemote('sony')">SONY</div>
+        <div id="p-sony" class="remote-panel"><div class="remote-grid"><button class="r-btn r-btn-pwr" onclick="send(0,1)">電源</button><button class="r-btn" onclick="send(0,6)">入力</button><button class="r-btn" onclick="send(0,2)">音量+</button><button class="r-btn" onclick="send(0,3)">音量-</button><button class="r-btn" onclick="send(0,4)">決定</button><button class="r-btn" onclick="send(0,5)">戻る</button><button class="r-btn r-btn-cls" onclick="toggleRemote('sony')">CLOSE</button></div></div>
+        
+        <div class="m-btn" onclick="toggleRemote('pana')">PANASONIC</div>
+        <div id="p-pana" class="remote-panel"><div class="remote-grid"><button class="r-btn r-btn-pwr" onclick="send(1,1)">電源</button><button class="r-btn" onclick="send(1,6)">入力</button><button class="r-btn" onclick="send(1,2)">音量+</button><button class="r-btn" onclick="send(1,3)">音量-</button><button class="r-btn" onclick="send(1,4)">決定</button><button class="r-btn" onclick="send(1,5)">メニュー</button><button class="r-btn r-btn-cls" onclick="toggleRemote('pana')">CLOSE</button></div></div>
+
+        <div class="m-btn" onclick="toggleRemote('sharp')">SHARP</div>
+        <div id="p-sharp" class="remote-panel"><div class="remote-grid"><button class="r-btn r-btn-pwr" onclick="send(2,1)">電源</button><button class="r-btn" onclick="send(2,6)">入力</button><button class="r-btn" onclick="send(2,2)">音量+</button><button class="r-btn" onclick="send(2,3)">音量-</button><button class="r-btn" onclick="send(2,4)">決定</button><button class="r-btn" onclick="send(2,5)">番組表</button><button class="r-btn r-btn-cls" onclick="toggleRemote('sharp')">CLOSE</button></div></div>
+
+        <div class="m-btn" onclick="toggleRemote('tosh')">TOSHIBA</div>
+        <div id="p-tosh" class="remote-panel"><div class="remote-grid"><button class="r-btn r-btn-pwr" onclick="send(3,1)">電源</button><button class="r-btn" onclick="send(3,6)">入力</button><button class="r-btn" onclick="send(3,2)">音量+</button><button class="r-btn" onclick="send(3,3)">音量-</button><button class="r-btn" onclick="send(3,4)">決定</button><button class="r-btn" onclick="send(3,5)">戻る</button><button class="r-btn r-btn-cls" onclick="toggleRemote('tosh')">CLOSE</button></div></div>
+
+        <div class="m-btn" onclick="toggleRemote('mit_tv')">MITSUBISHI TV</div>
+        <div id="p-mit_tv" class="remote-panel"><div class="remote-grid"><button class="r-btn r-btn-pwr" onclick="send(4,1)">電源</button><button class="r-btn" onclick="send(4,6)">入力</button><button class="r-btn" onclick="send(4,2)">音量+</button><button class="r-btn" onclick="send(4,3)">音量-</button><button class="r-btn" onclick="send(4,4)">決定</button><button class="r-btn" onclick="send(4,5)">戻る</button><button class="r-btn r-btn-cls" onclick="toggleRemote('mit_tv')">CLOSE</button></div></div>
+    </div>
+</div>
+
+<div id="t2" class="content">
+    <div class="grid">
+        <div class="m-btn" onclick="toggleRemote('lg')">LG TV</div>
+        <div id="p-lg" class="remote-panel"><div class="remote-grid"><button class="r-btn r-btn-pwr" onclick="send(5,1)">電源</button><button class="r-btn" onclick="send(5,6)">入力</button><button class="r-btn" onclick="send(5,2)">音量+</button><button class="r-btn" onclick="send(5,3)">音量-</button><button class="r-btn" onclick="send(5,4)">決定</button><button class="r-btn" onclick="send(5,5)">MENU</button><button class="r-btn r-btn-cls" onclick="toggleRemote('lg')">CLOSE</button></div></div>
+
+        <div class="m-btn" onclick="toggleRemote('sam')">SAMSUNG</div>
+        <div id="p-sam" class="remote-panel"><div class="remote-grid"><button class="r-btn r-btn-pwr" onclick="send(6,1)">電源</button><button class="r-btn" onclick="send(6,6)">入力</button><button class="r-btn" onclick="send(6,2)">音量+</button><button class="r-btn" onclick="send(6,3)">音量-</button><button class="r-btn" onclick="send(6,4)">決定</button><button class="r-btn" onclick="send(6,5)">戻る</button><button class="r-btn r-btn-cls" onclick="toggleRemote('sam')">CLOSE</button></div></div>
+
+        <div class="m-btn" onclick="toggleRemote('his')">HISENSE</div>
+        <div id="p-his" class="remote-panel"><div class="remote-grid"><button class="r-btn r-btn-pwr" onclick="send(7,1)">電源</button><button class="r-btn" onclick="send(7,6)">入力</button><button class="r-btn" onclick="send(7,2)">音量+</button><button class="r-btn" onclick="send(7,3)">音量-</button><button class="r-btn" onclick="send(7,4)">決定</button><button class="r-btn r-btn-cls" onclick="toggleRemote('his')">CLOSE</button></div></div>
+
+        <div class="m-btn" onclick="toggleRemote('funai')">FUNAI</div>
+        <div id="p-funai" class="remote-panel"><div class="remote-grid"><button class="r-btn r-btn-pwr" onclick="send(10,1)">電源</button><button class="r-btn" onclick="send(10,6)">入力</button><button class="r-btn" onclick="send(10,2)">音量+</button><button class="r-btn" onclick="send(10,3)">音量-</button><button class="r-btn r-btn-cls" onclick="toggleRemote('funai')">CLOSE</button></div></div>
+
+        <div class="m-btn" onclick="toggleRemote('iris')">IRIS OHYAMA</div>
+        <div id="p-iris" class="remote-panel"><div class="remote-grid"><button class="r-btn r-btn-pwr" onclick="send(11,1)">電源</button><button class="r-btn" onclick="send(11,6)">入力</button><button class="r-btn" onclick="send(11,2)">音量+</button><button class="r-btn" onclick="send(11,3)">音量-</button><button class="r-btn r-btn-cls" onclick="toggleRemote('iris')">CLOSE</button></div></div>
+    </div>
+</div>
+
+<div id="t7" class="content">
+    <div class="grid">
+        <div class="m-btn" onclick="toggleRemote('ac_dai')">DAIKIN</div>
+        <div id="p-ac_dai" class="remote-panel"><div class="remote-grid"><button class="r-btn r-btn-pwr" onclick="send(30,1)">運転/停止</button><button class="r-btn" onclick="send(30,2)">温度+</button><button class="r-btn" onclick="send(30,3)">温度-</button><button class="r-btn" onclick="send(30,4)">風量</button><button class="r-btn" onclick="send(30,5)">タイマー</button><button class="r-btn r-btn-cls" onclick="toggleRemote('ac_dai')">CLOSE</button></div></div>
+
+        <div class="m-btn" onclick="toggleRemote('ac_mit')">MITSUBISHI AC</div>
+        <div id="p-ac_mit" class="remote-panel"><div class="remote-grid"><button class="r-btn r-btn-pwr" onclick="send(31,1)">運転/停止</button><button class="r-btn" onclick="send(31,2)">温度+</button><button class="r-btn" onclick="send(31,3)">温度-</button><button class="r-btn" onclick="send(31,4)">風量</button><button class="r-btn r-btn-cls" onclick="toggleRemote('ac_mit')">CLOSE</button></div></div>
+
+        <div class="m-btn" onclick="toggleRemote('ac_gree')">GREE AC</div>
+        <div id="p-ac_gree" class="remote-panel"><div class="remote-grid"><button class="r-btn r-btn-pwr" onclick="send(32,1)">運転/停止</button><button class="r-btn" onclick="send(32,2)">温度+</button><button class="r-btn" onclick="send(32,3)">温度-</button><button class="r-btn r-btn-cls" onclick="toggleRemote('ac_gree')">CLOSE</button></div></div>
+
+        <div class="m-btn" onclick="toggleRemote('dyson')">DYSON FAN</div>
+        <div id="p-dyson" class="remote-panel"><div class="remote-grid"><button class="r-btn r-btn-pwr" onclick="send(35,1)">電源</button><button class="r-btn" onclick="send(35,2)">風量+</button><button class="r-btn" onclick="send(35,3)">首振り</button><button class="r-btn r-btn-cls" onclick="toggleRemote('dyson')">CLOSE</button></div></div>
+    </div>
+</div>
+
+<div id="t4" class="content">
+    <div class="grid">
+        <div class="m-btn" onclick="toggleRemote('epson')">EPSON PJ</div>
+        <div id="p-epson" class="remote-panel"><div class="remote-grid"><button class="r-btn r-btn-pwr" onclick="send(20,1)">強制終了</button><button class="r-btn" onclick="send(20,6)">入力切替</button><button class="r-btn" onclick="send(20,4)">決定</button><button class="r-btn" onclick="send(20,5)">メニュー</button><button class="r-btn r-btn-cls" onclick="toggleRemote('epson')">CLOSE</button></div></div>
+
+        <div class="m-btn" onclick="toggleRemote('necs')">NEC SIGNAGE</div>
+        <div id="p-necs" class="remote-panel"><div class="remote-grid"><button class="r-btn r-btn-pwr" onclick="send(40,1)">電源</button><button class="r-btn" onclick="send(40,6)">入力</button><button class="r-btn" onclick="send(40,2)">音量+</button><button class="r-btn" onclick="send(40,3)">音量-</button><button class="r-btn r-btn-cls" onclick="toggleRemote('necs')">CLOSE</button></div></div>
+
+        <div class="m-btn" onclick="toggleRemote('benq')">BENQ PJ</div>
+        <div id="p-benq" class="remote-panel"><div class="remote-grid"><button class="r-btn r-btn-pwr" onclick="send(41,1)">電源</button><button class="r-btn" onclick="send(41,6)">入力</button><button class="r-btn r-btn-cls" onclick="toggleRemote('benq')">CLOSE</button></div></div>
+    </div>
+</div>
+
+<div id="t8" class="content">
+    <div class="grid" style="grid-template-columns: 1fr;">
+        <button class="m-btn" style="color:var(--warn)" onclick="send(50,1)">LG FACTORY MODE</button>
+        <button class="m-btn" style="color:var(--warn); margin-top:5px;" onclick="send(51,1)">SAMSUNG SERVICE</button>
+        <button class="m-btn" style="color:var(--accent); margin-top:5px;" onclick="send(90,1)">📡 JAMMER (38kHz)</button>
+        <button id="killBtn" class="m-btn" style="background:#400; border:2px solid #f00; height:100px; font-size:18px; margin-top:15px;" onclick="sendKill()">💀 全システム強制終了 (10秒)</button>
+    </div>
+</div>
+
+<div id="t5" class="content">
+    <div id="scanHistory">
+        <p style="text-align:center; color:var(--green); font-family:monospace; padding:20px;">📡 取得中…</p>
+    </div>
+</div>
+
+<div class="log" id="log">> V27 ULTIMATE FUSION ONLINE.</div>
+
+<script>
+    let bChar;
+    const S_UUID = "4fafc201-1fb5-459e-8fcc-c5c9c331914b";
+    const C_UUID = "beb5483e-36e1-4688-b7f5-ea07361b26a8";
+
+    function tab(id){
+        document.querySelectorAll('.content').forEach(c => c.classList.remove('active'));
+        document.querySelectorAll('.m-tab').forEach(t => t.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        event.currentTarget.classList.add('active');
+    }
+
+    function toggleRemote(id) {
+        const p = document.getElementById('p-' + id);
+        const isAct = p.style.display === 'block';
+        document.querySelectorAll('.remote-panel').forEach(el => el.style.display = 'none');
+        if(!isAct) p.style.display = 'block';
+    }
+
+    async function send(m, c) {
+        try {
+            if(!bChar) {
+                const dev = await navigator.bluetooth.requestDevice({ filters: [{ name: "V27_ULTIMATE_BT" }], optionalServices: [S_UUID] });
+                const g = await dev.gatt.connect();
+                const s = await g.getPrimaryService(S_UUID);
+                bChar = await s.getCharacteristic(C_UUID);
+                log("V27 READY");
+            }
+            await bChar.writeValue(new Uint8Array([m, c]));
+            log("EXEC: " + m + "-" + c);
+        } catch (e) { log("ERR: " + e); }
+    }
+
+    async function sendKill() {
+        const btn = document.getElementById('killBtn');
+        btn.style.background = "#f00";
+        btn.innerText = "🚨 攻撃中...";
+        await send(99, 99);
+        setTimeout(() => {
+            btn.style.background = "#400";
+            btn.innerText = "💀 全システム強制終了 (10秒)";
+            log("ATTACK COMPLETE.");
+        }, 10000);
+    }
+
+    function log(m){ document.getElementById('log').innerText = "> " + m; }
+</script>
+</body>
+</html>
